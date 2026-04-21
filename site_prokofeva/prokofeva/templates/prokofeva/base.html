@@ -1,0 +1,132 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Байкальский Аромат — Бурятская Кухня</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --card-bg: #1e1e1e;
+            --text: #e0e0e0;
+            --accent: #00a8ff; /* Голубой цвет — символ неба и Байкала */
+            --border: #333;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; }
+        nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .logo { font-size: 1.8em; font-weight: bold; color: var(--accent); text-decoration: none; }
+        .btn { background: var(--accent); color: #fff; padding: 10px 20px; border-radius: 5px; text-decoration: none; font-weight: bold; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 12px; transition: 0.3s; }
+        .card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .price { font-size: 1.2em; color: var(--accent); font-weight: bold; }
+        h1, h2 { color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <a href="{% url 'dish_list' %}" class="logo">🏮 Бурятская Кухня</a>
+            {% if user.is_staff %}
+{% endif %}
+        </nav>
+        {% block content %}{% endblock %}
+      <footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>📍 Контакты</h3>
+            <p><strong>Адрес:</strong> г. Улан-Удэ, ул. Ленина, д. 44</p>
+            <p><strong>Тел:</strong> +7 (900) 123-45-67</p>
+            <p><strong>Режим работы:</strong><br>
+               Пн–Пт: 10:00 — 22:00<br>
+               Сб–Вс: 11:00 — 23:00</p>
+        </div>
+        
+        <div class="footer-section map-section">
+            <h3>🗺 Мы на карте</h3>
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=107.584752%2C51.825656&z=16&pt=107.584752%2C51.825656,pm2blm" 
+                        width="100%" 
+                        height="200" 
+                        frameborder="0" 
+                        allowfullscreen="true" 
+                        style="position:relative; border-radius: 15px;">
+                </iframe>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        &copy; 2026 «Байкальский Аромат» — Традиции Бурятской Кухни
+    </div>
+</footer>
+
+<style>
+    .site-footer {
+        background-color: #4A3C31;
+        color: #FDF5E6;
+        margin-top: 60px;
+        padding: 50px 0 20px 0;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .footer-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 0 20px;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 280px;
+    }
+
+    .footer-section h3 {
+        color: #F0E68C;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        border-left: 4px solid #B22222;
+        padding-left: 15px;
+    }
+
+    .footer-section p {
+        line-height: 1.8;
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+    .map-container {
+        background: #eee;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 2px solid #D4AF37;
+        height: 200px;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 25px;
+        border-top: 1px solid rgba(253, 245, 230, 0.1);
+        font-size: 0.85rem;
+        margin-top: 40px;
+        opacity: 0.7;
+    }
+
+    /* Адаптивность для мобилок */
+    @media (max-width: 768px) {
+        .footer-container {
+            flex-direction: column;
+            text-align: center;
+        }
+        .footer-section h3 {
+            border-left: none;
+            padding-left: 0;
+        }
+    }
+</style>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends 'prokofeva/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: auto; background: var(--card-bg); padding: 30px; border-radius: 12px; border: 1px solid var(--border);">
+    
+    {# Заголовок меняется в зависимости от того, редактируем мы или создаем #}
+    <h1>
+        {% if form.instance.pk %}
+            🏮 Редактировать: {{ form.instance.name }}
+        {% else %}
+            🏮 Добавить новое блюдо
+        {% endif %}
+    </h1>
+
+    <form method="post" novalidate>
+        {% csrf_token %} {# Критчески важный тег для безопасности Django #}
+        
+        <div class="form-group">
+            {{ form.as_p }} {# Выводит все поля модели: Название, Цена, Состав, Категория #}
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button type="submit" class="btn">Сохранить блюдо</button>
+            <a href="{% url 'dish_list' %}" style="color: #aaa; text-decoration: none; padding: 10px;">Отмена</a>
+        </div>
+    </form>
+</div>
+
+<style>
+    /* Стили для того, чтобы форма выглядела аккуратно в темной теме */
+    p label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--accent);
+        font-weight: bold;
+    }
+    input, textarea, select {
+        width: 100%;
+        padding: 12px;
+        background: #2c2c2c;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: #fff;
+        box-sizing: border-box;
+        margin-bottom: 15px;
+    }
+    textarea {
+        height: 100px;
+        resize: vertical;
+    }
+</style>
+{% endblock %}

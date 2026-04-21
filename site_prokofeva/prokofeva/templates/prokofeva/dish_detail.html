@@ -1,0 +1,127 @@
+{% extends 'prokofeva/base.html' %}
+
+{% block content %}
+<style>
+    /* Основной фон страницы — как в меню */
+    body {
+        background-color: #FDF5E6 !important;
+        color: #4A3C31 !important;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 50px 20px;
+    }
+
+    /* Светлая карточка блюда */
+    .detail-card {
+        background: #FFFFFF;
+        border-radius: 30px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.06);
+        border: 1px solid #E3DAC9;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Блок для картинки */
+    .detail-image {
+        width: 100%;
+        height: 400px;
+        background-color: #F9F4EE;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid #E3DAC9;
+    }
+
+    .detail-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Контент внутри карточки */
+    .detail-info {
+        padding: 40px;
+    }
+
+    .category-badge {
+        display: inline-block;
+        background-color: #F5F5DC;
+        color: #8B4513;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        color: #8B4513;
+        font-size: 2.8rem;
+        margin: 0 0 20px 0;
+        font-weight: bold;
+    }
+
+    .composition-text {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        color: #6D4C41;
+        margin-bottom: 30px;
+    }
+
+    .price-tag {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #B22222;
+        border-top: 1px solid #F0E68C;
+        padding-top: 20px;
+        margin-bottom: 30px;
+    }
+
+    /* Кнопка возврата */
+    .btn-back {
+        display: inline-block;
+        color: #8B4513;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1rem;
+        transition: 0.3s;
+    }
+
+    .btn-back:hover {
+        color: #D4AF37;
+        transform: translateX(-5px);
+    }
+</style>
+
+<div class="container">
+    <div class="detail-card">
+        <div class="detail-image">
+            {% if dish.image %}
+                <img src="{{ dish.image.url }}" alt="{{ dish.name }}">
+            {% else %}
+                <span style="color: #A67B5B; font-style: italic;">🖼 Фото блюда скоро появится</span>
+            {% endif %}
+        </div>
+
+        <div class="detail-info">
+            <span class="category-badge">{{ dish.category.name }}</span>
+            <h2>{{ dish.name }}</h2>
+            
+            <div class="composition-text">
+                <strong style="display: block; margin-bottom: 10px; color: #4A3C31;">Состав и описание:</strong>
+                {{ dish.composition }}
+            </div>
+
+            <div class="price-tag">{{ dish.price }} ₽</div>
+
+            <a href="{% url 'dish_list' %}" class="btn-back">← Назад в меню</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
